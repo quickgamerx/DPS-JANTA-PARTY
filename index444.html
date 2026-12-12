@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPS JANTA PARTY</title>
+<style>
+:root{--ink:#17143f;--ink2:#221e57;--gold:#ffc83d;--mint:#5eead4;--chalk:#f6f3ff;--mut:#b9b4e6;--red:#ff6b81}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Trebuchet MS",Verdana,sans-serif;background:var(--ink);color:var(--chalk);line-height:1.6;min-height:100vh}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+
+/* Intro */
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,#2e2a7a,#0f0d2b);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity 1s,visibility 1s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro p{font-family:Georgia,serif;font-size:clamp(1.6rem,6vw,3.4rem);color:var(--gold);letter-spacing:.02em}
+#intro span{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(24px) scale(1.3);animation:rise .9s forwards}
+@keyframes rise{to{opacity:1;filter:blur(0);transform:none}}
+#intro small{display:block;margin-top:18px;color:var(--mut);opacity:0;animation:rise 1s 2.6s forwards}
+
+/* Layout */
+header{position:sticky;top:0;z-index:50;background:rgba(23,20,63,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--gold);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 20px}
+.logo{font-family:Georgia,serif;font-weight:bold;font-size:1.2rem;color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{background:none;border:0;color:var(--chalk);padding:8px 14px;border-radius:20px;cursor:pointer}
+nav button:hover,nav button.on{background:var(--gold);color:var(--ink)}
+main{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+section{display:none}
+section.on{display:block}
+h2{font-size:2rem;margin-bottom:6px;color:var(--gold)}
+.sub{color:var(--mut);margin-bottom:22px}
+.hero{padding:40px 0 10px}
+.hero h1{font-size:clamp(2.2rem,8vw,4.2rem);color:var(--gold)}
+.hero p{max-width:60ch;margin:14px 0 22px;color:var(--mut);font-size:1.1rem}
+.btn{background:var(--gold);color:var(--ink);border:0;padding:11px 22px;border-radius:24px;font-weight:bold;cursor:pointer}
+.btn:hover{background:#ffd66b}
+.btn.alt{background:none;border:2px solid var(--mint);color:var(--mint)}
+.btn.sm{padding:5px 12px;font-size:.85rem}
+.topics{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{padding:6px 16px;border-radius:20px;background:var(--ink2);border:1px solid #4a45a0}
+.box{background:var(--ink2);border:1px solid #3d3890;border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;margin:10px 0 4px;color:var(--mut)}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #4a45a0;background:#120f35;color:var(--chalk)}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.msg{margin-top:10px;color:var(--mint);min-height:1.4em}
+.msg.err{color:var(--red)}
+.tag{display:inline-block;font-size:.8rem;padding:2px 10px;border-radius:12px;background:var(--mint);color:var(--ink);margin-right:8px}
+.post p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.post time{color:var(--mut);font-size:.82rem}
+.rules li{margin:0 0 12px 22px}
+.rules .no{color:var(--red)}
+.warn{border-left:4px solid var(--gold);padding:10px 14px;background:#2b2668;border-radius:8px;margin-bottom:16px}
+
+/* Chat */
+#chatlog{height:340px;overflow-y:auto;background:#120f35;border-radius:12px;padding:12px;border:1px solid #4a45a0}
+.m{margin-bottom:10px;word-break:break-word}
+.m b{color:var(--gold)}
+.m.me b{color:var(--mint)}
+.m small{color:var(--mut);margin-left:6px}
+#chatform{display:flex;gap:8px;margin-top:10px}
+#chatform input{flex:1}
+
+/* Modal */
+#modal{position:fixed;inset:0;z-index:90;background:rgba(8,6,28,.8);display:none;align-items:center;justify-content:center;padding:16px}
+#modal.on{display:flex}
+#modal .card{background:var(--ink2);border:2px solid var(--gold);border-radius:16px;max-width:480px;width:100%;padding:24px;max-height:90vh;overflow:auto;animation:pop .35s}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+#modal ul{margin:12px 0 12px 20px}
+#modal li{margin-bottom:6px}
+footer{text-align:center;color:var(--mut);padding:24px;border-top:1px solid #3d3890}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="intro" aria-live="polite">
+  <div><p id="introText"></p><small>DPS JANTA PARTY</small></div>
+</div>
+
+<header>
+  <div class="logo">DPS JANTA PARTY</div>
+  <nav>
+    <button data-go="home" class="on">Home</button>
+    <button data-go="share">Share</button>
+    <button data-go="wall">Wall</button>
+    <button data-go="rules">Rules</button>
+    <button data-go="community">Community</button>
+    <button data-go="login">Officials</button>
+  </nav>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="home" class="on">
+  <div class="hero">
+    <h1>Say it. Nobody has to know it was you.</h1>
+    <p>A safe corner for DPS students to share love stories, funny moments, memories and good vibes without showing their name.</p>
+    <button class="btn" data-go="share">Share your thought</button>
+    <button class="btn alt" data-go="wall">Read the wall</button>
+    <div class="topics"><span class="chip">Love</span><span class="chip">Funny</span><span class="chip">Memories</span><span class="chip">Good vibes</span></div>
+  </div>
+</section>
+
+<!-- SHARE -->
+<section id="share">
+  <h2>Share anonymously</h2>
+  <p class="sub">No name, no login. Just your thought.</p>
+  <div class="warn">Do not write real names, phone numbers or class details. Funny stories must never embarrass someone.</div>
+  <div class="box">
+    <label for="cat">Topic</label>
+    <select id="cat"><option>Love</option><option>Funny</option><option>Memories</option><option>Good vibes</option><option>Other</option></select>
+    <label for="txt">Your thought</label>
+    <textarea id="txt" maxlength="600" placeholder="Write here..."></textarea>
+    <div class="row"><button class="btn" id="postBtn">Post anonymously</button><span id="count" style="color:var(--mut)">0/600</span></div>
+    <div class="msg" id="postMsg"></div>
+  </div>
+</section>
+
+<!-- WALL -->
+<section id="wall">
+  <h2>The wall</h2>
+  <p class="sub">Thoughts shared by students.</p>
+  <label for="filter">Show topic</label>
+  <select id="filter"><option>All</option><option>Love</option><option>Funny</option><option>Memories</option><option>Good vibes</option><option>Other</option></select>
+  <div id="posts" style="margin-top:16px"></div>
+</section>
+
+<!-- RULES -->
+<section id="rules">
+  <h2>Community rules</h2>
+  <p class="sub">Everyone follows these. No exceptions.</p>
+  <div class="box rules"><ul>
+    <li><b class="no">No abuse</b> toward any teacher or staff member.</li>
+    <li><b class="no">No online harassment</b> or bullying of students in posts or comments.</li>
+    <li><b>Protect names.</b> Do not use a student's name if the story could embarrass them.</li>
+    <li><b>Keep it kind.</b> Funny is welcome. Hurtful is not.</li>
+    <li><b>Stay private.</b> Never share phone numbers, addresses, social media IDs or photos.</li>
+    <li><b>Report</b> anything that feels wrong using the Report button. Officials will review it.</li>
+    <li>Posts that break the rules will be removed.</li>
+  </ul></div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <h2>Community chat</h2>
+  <p class="sub">Talk freely with other students under a random name.</p>
+  <div id="chatLocked" class="box"><p>Read the rules before you join.</p><div class="row"><button class="btn" id="openChat">Join community</button></div></div>
+  <div id="chatBox" style="display:none">
+    <div class="warn">You are <b id="myName"></b>. Never share personal details, even if someone asks.</div>
+    <div id="chatlog" aria-live="polite"></div>
+    <form id="chatform"><input id="chatin" maxlength="200" placeholder="Type a message" autocomplete="off"><button class="btn">Send</button></form>
+    <div class="msg" id="chatMsg"></div>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+  <h2>Officials</h2>
+  <p class="sub">For the DPS Janta Party team only.</p>
+  <div id="loginBox" class="box">
+    <label for="u">Username</label><input id="u" autocomplete="off">
+    <label for="p">Password</label><input id="p" type="password" autocomplete="off">
+    <div class="row"><button class="btn" id="loginBtn">Log in</button></div>
+    <div class="msg err" id="loginMsg"></div>
+  </div>
+  <div id="panel" style="display:none">
+    <div class="row" style="margin:0 0 14px"><h3>Moderation panel</h3><button class="btn alt sm" id="logout">Log out</button><button class="btn alt sm" id="clearChat">Clear chat</button></div>
+    <div id="adminPosts"></div>
+  </div>
+</section>
+</main>
+
+<footer>@dpsjantaparty_fkk &middot; Be kind. Stay safe.</footer>
+
+<!-- Rules popup -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="card">
+    <h3 id="mt">Before you enter</h3>
+    <ul>
+      <li>No abuse toward teachers or staff.</li>
+      <li>No harassing or bullying other students.</li>
+      <li>Do not share your name, phone, address or photos.</li>
+      <li>Do not meet or contact anyone outside this chat.</li>
+      <li>If someone makes you uncomfortable, leave and tell a trusted adult.</li>
+    </ul>
+    <label style="display:flex;gap:8px;align-items:center;color:var(--chalk)"><input type="checkbox" id="agree" style="width:auto"> I have read and agree to the rules</label>
+    <div class="row"><button class="btn" id="enter" disabled>Enter chat</button><button class="btn alt" id="cancel">Cancel</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+var USER="dpsjantaparty_fkk", PASS="@dpsfkk_officials_2345";
+var $=function(i){return document.getElementById(i)};
+var BAD=["fuck","shit","bitch","bastard","asshole","madarchod","bhenchod","chutiya","randi","harami","kamina","idiot teacher"];
+
+/* storage helpers (safe if blocked) */
+function load(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return []}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+/* Intro text, letter by letter */
+var t="@dpsjantaparty_fkk Welcomes You", box=$("introText");
+for(var i=0;i<t.length;i++){var s=document.createElement("span");s.textContent=t[i]===" "?"\u00a0":t[i];s.style.animationDelay=(i*0.07)+"s";box.appendChild(s)}
+setTimeout(function(){$("intro").classList.add("gone")},4200);
+$("intro").addEventListener("click",function(){this.classList.add("gone")});
+
+/* Navigation */
+function go(id){
+  document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===id)});
+  document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.go===id)});
+  if(id==="wall")renderPosts();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.go)})});
+
+/* Content check */
+function problem(text){
+  var low=text.toLowerCase();
+  for(var i=0;i<BAD.length;i++){if(low.indexOf(BAD[i])>-1)return "Please remove abusive words. Keep it kind."}
+  if(/\d[\d\s\-]{8,}\d/.test(text))return "Please do not share phone numbers.";
+  if(/@\w{3,}|https?:\/\/|www\./i.test(text))return "Please do not share IDs or links.";
+  return "";
+}
+function ago(ts){return new Date(ts).toLocaleString([], {dateStyle:"medium",timeStyle:"short"})}
+
+/* Share */
+$("txt").addEventListener("input",function(){$("count").textContent=this.value.length+"/600"});
+$("postBtn").addEventListener("click",function(){
+  var v=$("txt").value.trim(), m=$("postMsg");
+  m.className="msg err";
+  if(v.length<5){m.textContent="Write at least a few words.";return}
+  var p=problem(v); if(p){m.textContent=p;return}
+  var a=load("dps_posts");
+  a.unshift({id:Date.now(),cat:$("cat").value,text:v,ts:Date.now(),rep:0});
+  save("dps_posts",a);
+  $("txt").value="";$("count").textContent="0/600";
+  m.className="msg";m.textContent="Posted anonymously. Thank you for sharing.";
+});
+
+/* Posts */
+function postEl(p,admin){
+  var d=document.createElement("div");d.className="box post";
+  var tag=document.createElement("span");tag.className="tag";tag.textContent=p.cat;
+  var tm=document.createElement("time");tm.textContent=ago(p.ts)+(admin&&p.rep?" | Reports: "+p.rep:"");
+  var tx=document.createElement("p");tx.textContent=p.text;
+  d.appendChild(tag);d.appendChild(tm);d.appendChild(tx);
+  var b=document.createElement("button");b.className="btn alt sm";
+  if(admin){b.textContent="Delete";b.onclick=function(){save("dps_posts",load("dps_posts").filter(function(x){return x.id!==p.id}));renderAdmin()}}
+  else{b.textContent="Report";b.onclick=function(){var a=load("dps_posts");a.forEach(function(x){if(x.id===p.id)x.rep=(x.rep||0)+1});save("dps_posts",a);b.textContent="Reported";b.disabled=true}}
+  d.appendChild(b);return d;
+}
+function renderPosts(){
+  var c=$("posts"),f=$("filter").value;c.textContent="";
+  var a=load("dps_posts").filter(function(p){return f==="All"||p.cat===f});
+  if(!a.length){c.innerHTML='<div class="box">Nothing here yet. Be the first to share.</div>';return}
+  a.forEach(function(p){c.appendChild(postEl(p,false))});
+}
+$("filter").addEventListener("change",renderPosts);
+
+/* Officials login */
+function isAdmin(){return sessionStorage.getItem("dps_admin")==="1"}
+function renderAdmin(){
+  var c=$("adminPosts");c.textContent="";
+  var a=load("dps_posts").sort(function(x,y){return (y.rep||0)-(x.rep||0)||y.ts-x.ts});
+  if(!a.length){c.innerHTML='<div class="box">No posts yet.</div>';return}
+  a.forEach(function(p){c.appendChild(postEl(p,true))});
+}
+function showLogin(){
+  var on=isAdmin();$("loginBox").style.display=on?"none":"block";$("panel").style.display=on?"block":"none";
+  if(on)renderAdmin();
+}
+$("loginBtn").addEventListener("click",function(){
+  if($("u").value===USER&&$("p").value===PASS){sessionStorage.setItem("dps_admin","1");$("p").value="";$("loginMsg").textContent="";showLogin()}
+  else $("loginMsg").textContent="Wrong username or password."
+});
+$("logout").addEventListener("click",function(){sessionStorage.removeItem("dps_admin");showLogin()});
+$("clearChat").addEventListener("click",function(){if(confirm("Clear all chat messages?")){save("dps_chat",[]);renderChat();ch&&ch.postMessage("x")}});
+showLogin();
+
+/* Community chat */
+var ch=null;try{ch=new BroadcastChannel("dps_chat")}catch(e){}
+var me=sessionStorage.getItem("dps_me");
+if(!me){me="Anon-"+Math.floor(1000+Math.random()*9000);sessionStorage.setItem("dps_me",me)}
+$("myName").textContent=me;
+var last=0;
+function renderChat(){
+  var l=$("chatlog");l.textContent="";
+  var a=load("dps_chat");
+  if(!a.length){l.innerHTML='<div class="m"><small>No messages yet. Say hi!</small></div>'}
+  a.forEach(function(m){
+    var d=document.createElement("div");d.className="m"+(m.n===me?" me":"");
+    var b=document.createElement("b");b.textContent=m.n;
+    var s=document.createElement("small");s.textContent=new Date(m.ts).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+    var t=document.createElement("div");t.textContent=m.t;
+    d.appendChild(b);d.appendChild(s);d.appendChild(t);l.appendChild(d);
+  });
+  l.scrollTop=l.scrollHeight;
+}
+$("chatform").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=$("chatin").value.trim(),m=$("chatMsg");m.className="msg err";
+  if(!v)return;
+  if(Date.now()-last<2000){m.textContent="Slow down a little.";return}
+  var p=problem(v);if(p){m.textContent=p;return}
+  var a=load("dps_chat");a.push({n:me,t:v,ts:Date.now()});
+  if(a.length>100)a=a.slice(-100);
+  save("dps_chat",a);last=Date.now();$("chatin").value="";m.textContent="";
+  renderChat();ch&&ch.postMessage("x");
+});
+if(ch)ch.onmessage=renderChat;
+window.addEventListener("storage",function(e){if(e.key==="dps_chat")renderChat()});
+
+/* Rules popup */
+$("openChat").addEventListener("click",function(){$("agree").checked=false;$("enter").disabled=true;$("modal").classList.add("on")});
+$("agree").addEventListener("change",function(){$("enter").disabled=!this.checked});
+$("cancel").addEventListener("click",function(){$("modal").classList.remove("on")});
+$("enter").addEventListener("click",function(){
+  $("modal").classList.remove("on");$("chatLocked").style.display="none";$("chatBox").style.display="block";renderChat();$("chatin").focus();
+});
+document.querySelector('nav [data-go="community"]').addEventListener("click",function(){
+  if($("chatBox").style.display!=="block")$("openChat").click();
+});
+})();
+</script>
+</body>
+</html>
+
